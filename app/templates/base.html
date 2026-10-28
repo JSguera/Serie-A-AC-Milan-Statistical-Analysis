@@ -1,0 +1,37 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081c35">
+  <meta name="description" content="Explore Serie A teams, players and results. An independent football data project.">
+  <title>{% block title %}Serie A Stats Hub{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% set current_season = season|default('2025/2026') %}
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-icon">A<span>↗</span></span><span>SERIE A<span class="brand-sub">STATS HUB</span></span></a>
+    <div class="sidebar-caption">THE GAME, IN NUMBERS</div>
+    <details class="mobile-menu"><summary>Menu <span>＋</span></summary>
+      <nav aria-label="Mobile navigation"><a href="{{ url_for('index', season=current_season) }}">Overview</a><a href="{{ url_for('players', season=current_season) }}">Player stats</a><a href="{{ url_for('teams', season=current_season) }}">Team stats</a><a href="{{ url_for('standings', season=current_season) }}">League tables</a><a href="{{ url_for('about') }}">About the project</a></nav>
+    </details>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <p class="nav-label">EXPLORE</p>
+      {% for endpoint, icon, label in [('index','◈','Overview'),('players','◎','Player stats'),('teams','⚑','Team stats'),('standings','▤','League tables')] %}
+      <a href="{{ url_for(endpoint, season=current_season) }}" class="nav-link {{ 'active' if request.endpoint == endpoint else '' }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}><span aria-hidden="true">{{ icon }}</span>{{ label }}{% if request.endpoint == endpoint %}<span class="nav-dot"></span>{% endif %}</a>
+      {% endfor %}
+      <p class="nav-label tools-label">THE LAB</p>
+      <span class="nav-link planned"><span aria-hidden="true">↗</span>Chart builder <small>SOON</small></span>
+      <span class="nav-link planned"><span aria-hidden="true">⌕</span>Stat deep dives <small>SOON</small></span>
+    </nav>
+    <div class="sidebar-bottom"><div class="tricolor"><i></i><i></i><i></i></div><p>Built for the beautiful game.</p><a href="{{ url_for('about') }}">About &amp; data sources ↗</a><small>Independent research project</small></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div><span class="live-dot"></span>ITALIAN FOOTBALL <span class="topbar-divider">/</span> A different perspective</div><span class="project-tag">PROJECT PREVIEW</span></header>
+    <main id="main">{% block content %}{% endblock %}</main>
+    <footer class="footer"><span>SERIE A STATS HUB <span class="footer-dash">—</span> An independent view of Italian football.</span><a href="{{ url_for('about') }}">Sources &amp; methodology ↗</a></footer>
+  </div>
+</body>
+</html>
