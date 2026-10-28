@@ -123,7 +123,7 @@ permission and limits that apply to your research.
 
 ## Import cleaned league tables into TiDB
 
-The importer reads the local `Database-password` value from `.env`; it never
+The importer reads `Databasepassword` from the deployment environment or the local `.env`; it never
 prints or writes the password. Run a read-only connection and CSV preflight:
 
 ```powershell

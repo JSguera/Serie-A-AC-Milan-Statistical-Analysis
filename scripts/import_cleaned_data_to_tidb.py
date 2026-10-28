@@ -3,6 +3,7 @@
 import argparse
 import csv
 import math
+import os
 import re
 import ssl
 from decimal import Decimal, InvalidOperation
@@ -60,17 +61,21 @@ def quote_identifier(value: str) -> str:
 
 
 def read_password(env_path: Path) -> str:
+    # Hosted deployments supply this through the process environment, without a .env file.
+    password = os.environ.get("Databasepassword")
+    if password:
+        return password
     if not env_path.is_file():
         raise FileNotFoundError(".env was not found; database password was not read")
     for line in env_path.read_text(encoding="utf-8").splitlines():
         key, separator, value = line.partition("=")
-        if separator and key.strip().casefold() == "database-password":
+        if separator and key.strip().casefold() == "databasepassword":
             value = value.strip()
             if len(value) >= 2 and value[0] == value[-1] and value[0] in {"'", '"'}:
                 value = value[1:-1]
             if value:
                 return value
-    raise ValueError("Database-password is missing or empty in .env")
+    raise ValueError("Databasepassword is missing or empty in the environment and .env")
 
 
 def is_numeric(value: str) -> bool:
