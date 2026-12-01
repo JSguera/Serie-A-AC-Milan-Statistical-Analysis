@@ -4,3 +4,10 @@ __pycache__/
 *.py[cod]
 data/
 FORMEONLY.txt
+
+# Local collection, cleaning, mapping and import workflows stay off GitHub.
+/etl/
+/scripts/
+/LOCAL_DATA_WORKFLOW.md
+/README_FOTMOB_PLAN.md
+/chat_history.txt
